@@ -26,10 +26,14 @@ FR5: Inventory Control: ระบบต้องตัดสต็อกอั�
 
 FR6: Reporting: แอดมินสามารถดึงรายงานอุปกรณ์ที่ถูกยืมบ่อย หรืออุปกรณ์ที่ค้างคืนเกินกำหนด
 
+FR7: ระบบต้องมีการตรวจสอบความถูกต้องของข้อมูล (Validation) ก่อนบันทึกลงฐานข้อมูล
+
+FR:8 ระบบต้องมีระบบจัดการสถานะ (Status Management) ของอุปกรณ์ที่เปลี่ยนแปลงตามเงื่อนไขที่กำหนด
+
 4. Interface Requirements
 User Interface (UI): เน้นตัวหนังสือขนาดใหญ่และอ่านง่าย สำหรับผู้สูงอายุ
 
-Software Interface: เชื่อมต่อกับฐานข้อมูล (เช่น MySQL/PostgreSQL) เพื่อเก็บสถานะอุปกรณ์แบบ Real-time
+Software Interface: เชื่อมต่อกับฐานข้อมูล PostgreSQL เพื่อเก็บสถานะอุปกรณ์แบบ Real-time
 
 5. Performance Requirements
 Response Time: ระบบควรตอบสนองต่อการค้นหาอุปกรณ์ภายใน 2 วินาที
@@ -37,12 +41,14 @@ Response Time: ระบบควรตอบสนองต่อการค�
 Concurrency: รองรับผู้ใช้งานพร้อมกันได้ไม่ต่ำกว่า 50 คน 
 
 6. Design Constraints
-Platform: พัฒนาด้วยเทคโนโลยีที่รองรับ Responsive Web NextJs
+Platform: พัฒนาด้วยเทคโนโลยีที่รองรับ Responsive Web NextJs+Tailwind Css
 
 Language: ระบบทั้งหมดต้องเป็นภาษาไทยเพื่อให้คนในชุมชนใช้งานได้สะดวก
 
+Technical Constraints: พัฒนาส่วน Server-side ด้วย Golang และจัดการฐานข้อมูลด้วย Posdtgresql
+
 7. Non-Functional Attributes
-Security: ข้อมูลส่วนตัว (เลขบัตรประชาชน/เบอร์โทร) ต้องมีการเข้ารหัส 
+Security: รฟัสผ่านต้องมีการเข้ารหัส
 
 Reliability: ระบบต้องพร้อมใช้งาน 24/7 แม้เจ้าหน้าที่จะหยุดงาน 
 
@@ -59,7 +65,7 @@ Glossary: อนามัย = โรงพยาบาลส่งเสริ�
 Diagrams: 
 
 10. Uses of SRS document
-ใช้เป็นพิมพ์เขียวสำหรับ Programmer ในการเขียนโปรแกรม
+ใช้เป็นgเอกสารอ้างอิงสำหรับ Programmer ในการเขียนโปรแกรม
 
 ใช้เป็นเอกสารอ้างอิงในการตรวจรับงาน
 
